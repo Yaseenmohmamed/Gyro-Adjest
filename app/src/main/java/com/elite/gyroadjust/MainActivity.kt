@@ -32,10 +32,10 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         startSyncService()
     }
 
+    @Suppress("DEPRECATION")
+    @SuppressLint("WorldReadableFiles")
     private fun getWritablePrefs(): android.content.SharedPreferences {
         return try {
-            @Suppress("DEPRECATION")
-            @SuppressLint("WorldReadableFiles")
             getSharedPreferences(GyroConfig.PREFS_NAME, Context.MODE_WORLD_READABLE)
         } catch (_: SecurityException) {
             getSharedPreferences(GyroConfig.PREFS_NAME, Context.MODE_PRIVATE)
